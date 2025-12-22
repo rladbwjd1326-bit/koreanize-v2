@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koreanize - Media</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="top-nav">
+        <div class="top-nav-left">
+            <a href="../index.html" class="top-logo">K</a>
+            <nav class="top-menu">
+                <a href="../index.html">Home</a>
+                <a href="local.html">Local</a>
+                <a href="k-lingo.html">K-Lingo</a>
+                <a href="media.html" class="active">Media</a>
+                <a href="minigame.html">Mini Games</a>
+                <a href="mypage.html">My Page</a>
+                <!-- Mobile Only Links -->
+                <a href="login.html" class="mobile-only-link">Log In</a>
+                <a href="signup.html" class="mobile-only-link">Sign Up</a>
+            </nav>
+        </div>
+        <div class="top-nav-right">
+            <a href="login.html" class="top-btn-small">Log In</a>
+            <a href="signup.html" class="top-btn-small"
+                style="background:transparent; color:#2a2a2a; border: 1px solid #ddd;">Sign Up</a>
+
+        </div>
+    </header>
+
+    <main class="media-page-body">
+        <div class="media-wrapper">
+
+            <!-- 타이틀 -->
+            <h1 class="page-title">K-Media Collection</h1>
+
+            <!-- 메인 영상 -->
+            <div class="content" id="mainContent">
+                <iframe src="https://www.youtube.com/embed/nPyr_xUI_kA" allowfullscreen></iframe>
+
+                <div class="info">
+                    <h2>외국인이 한국에 와서 가장 놀라는 이것 20</h2>
+                    <p>한국 문화 소개 영상</p>
+                </div>
+
+                <button id="toggleButton">자세히 보기 ▼</button>
+                <div id="contentToToggle" class="hidden">
+                </div>
+            </div>
+
+            <!-- 가로 스크롤 -->
+            <div class="horizontal-list" id="relatedList"></div>
+
+        </div>
+    </main>
+
+    <footer class="local-main-footer">
+        <p>&copy; 2025 K-Local Vibe Trip. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating Bottom Nav -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="../index.html" class="nav-icon-link">
+            <img src="../images/home.svg" alt="Home" class="nav-img">
+            <span class="tooltip">Home</span>
+        </a>
+        <a href="local.html" class="nav-icon-link">
+            <img src="../images/travel.svg" alt="Local" class="nav-img">
+            <span class="tooltip">Local</span>
+        </a>
+        <a href="k-lingo.html" class="nav-icon-link">
+            <img src="../images/language.svg" alt="K-Lingo" class="nav-img">
+            <span class="tooltip">K-Lingo</span>
+        </a>
+        <a href="media.html" class="nav-icon-link active">
+            <img src="../images/media.svg" alt="Media" class="nav-img">
+            <span class="tooltip">Media</span>
+        </a>
+        <a href="minigame.html" class="nav-icon-link">
+            <img src="../images/minigame.svg" alt="Game" class="nav-img">
+            <span class="tooltip">Game</span>
+        </a>
+        <a href="mypage.html" class="nav-icon-link">
+            <img src="../images/mypage.svg" alt="MyPage" class="nav-img">
+            <span class="tooltip">MyPage</span>
+        </a>
+    </nav>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/media.js"></script>
+</body>
+
+</html>

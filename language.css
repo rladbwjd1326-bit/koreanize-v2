@@ -1,0 +1,380 @@
+/* -------------------------------
+   전체 톤/공통 정리
+--------------------------------*/
+:root {
+    --bg: #e6f0ff;
+    --card: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+    --shadow-strong: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --radius-lg: 18px;
+    --radius-md: 12px;
+
+    --primary: #4a6fa5;
+    --primary-hover: #3558c8;
+
+    --danger: #d86b6b;
+    --danger-hover: #c05a5a;
+
+    --text: #2b2b2b;
+    --muted: #777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    text-align: center;
+    padding-bottom: 140px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    margin: 0;
+
+    /* ✅ 드래그 선택 박스 방지 (요청사항) */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.title-text {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 34px 0 16px;
+    color: #333;
+    letter-spacing: -0.2px;
+}
+
+/* ==========================================================
+   🧩 조합보드 + 인식 박스 좌우 정렬 영역
+   ========================================================== */
+#board-area {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 22px;
+    padding: 0 18px;
+}
+
+/* 모바일에서는 위아래로 */
+@media (max-width: 720px) {
+    #board-area {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+}
+
+/* ==========================================================
+   🧩 한 글자 전용 조합보드 (workspace)
+   ========================================================== */
+#workspace-wrapper {
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    padding-top: 52px; /* 상단 버튼 공간 확보 */
+}
+
+#workspace {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+
+    /* 클릭 배치가 자연스럽게 */
+    cursor: pointer;
+}
+
+/* 안에 안내 문구 */
+#workspace-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+/* 보드 안에 조각 그룹 */
+#workspace .letter-group {
+    position: absolute;
+}
+
+/* ==========================================================
+   조합보드 상단 도구 버튼 (커서/지우개/전체 삭제)
+   ========================================================== */
+#toolButtons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 10px;
+    z-index: 10;
+}
+
+.left-tools,
+.right-tools {
+    display: flex;
+    align-items: center;
+}
+
+/* 버튼 공통 */
+.left-tools button,
+.right-tools #clearWorkspace {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1;
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+    transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.left-tools button {
+    background: var(--primary);
+    color: #fff;
+    margin-right: 8px;
+}
+.left-tools button:hover { background: var(--primary-hover); }
+.left-tools button:active { transform: translateY(1px); }
+
+.right-tools #clearWorkspace {
+    background: var(--danger);
+    color: #fff;
+}
+.right-tools #clearWorkspace:hover { background: var(--danger-hover); }
+.right-tools #clearWorkspace:active { transform: translateY(1px); }
+
+#toolButtons .active {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.7), 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* ==========================================================
+   🔥 실시간 인식 결과 박스
+   ========================================================== */
+#recognition-box {
+    width: 100%;
+    max-width: 320px;
+    min-height: 292px;
+
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px 18px;
+
+    box-shadow: var(--shadow-strong);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#recognition-box h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #444;
+    margin: 2px 0 12px;
+}
+
+#recognized-text {
+    width: 100%;
+    min-height: 170px;
+
+    background: #f3f6ff;
+    border-radius: 12px;
+    padding: 14px;
+
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #222;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    letter-spacing: 1px;
+}
+
+/* ==========================================================
+   ✨ 자음 / 모음 박스
+   ✅ 기존 문제: 높이가 너무 작아 내부가 잘리는 부분 수정
+   ========================================================== */
+#consonant-wrapper {
+    width: 100%;
+    max-width: 680px;
+    margin: 18px auto 22px;
+
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 18px 18px 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+
+    /* ✅ 잘림 방지 */
+    min-height: 260px;
+}
+
+#vowel-wrapper {
+    width: 100%;
+    max-width: 780px;
+    margin: 10px auto 40px;
+
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 18px 18px 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+
+    /* ✅ 기존 height:100px 때문에 모음이 잘렸음 */
+    min-height: 240px;
+}
+
+/* ==========================================================
+   스케일 컨테이너
+   ========================================================== */
+.scale-container {
+    transform-origin: top center;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ==========================================================
+   자음/모음 내부 좌표 영역
+   ✅ wrapper baseWidth와 일치하도록 정리
+   ========================================================== */
+#consonant-container {
+    width: 580px;
+    height: 240px;
+    position: relative;
+}
+
+#vowel-container {
+    width: 780px;   /* ✅ 850 -> 780 (wrapper/scale 기준과 정합) */
+    height: 220px;
+    position: relative;
+}
+
+/* ==========================================================
+   stroke / circle 요소 스타일
+   ========================================================== */
+.stroke {
+    position: absolute;
+    height: 11px;
+    opacity: 0;
+    border-radius: 4px;
+    transform-origin: 0 0;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    background: transparent;
+    border: 10px solid currentColor;
+    cursor: pointer;
+}
+
+/* 보드 위에 올라간 조각은 클릭 가능 + 부드럽게 */
+.placed-piece {
+    cursor: pointer;
+}
+
+/* 들고 있는 조각은 살짝 부드럽게 */
+.floating-piece {
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+}
+
+/* 지우개 모드 시 커서 변경 */
+body.eraser-mode,
+body.eraser-mode * {
+    cursor: crosshair !important;
+}
+
+/* ==========================================================
+   🎮 게임 방법 버튼
+   ✅ 화면 상단에 고정해서 겹침/흔들림 최소화
+   ========================================================== */
+#guide-box {
+    position: fixed;
+    top: 400px;
+    z-index: 9999;
+}
+
+#guide-btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+#guide-popup {
+    position: absolute;
+    top: 46px;
+    left: 0;
+    width: 300px;
+    background: #ffffff;
+    padding: 14px 14px 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    text-align: left;
+}
+
+#guide-popup p {
+    margin: 6px 0;
+    font-size: 0.85rem;
+    color: #444;
+    line-height: 1.35;
+}
+
+#guide-popup p.en {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: -2px;
+}
+
+#guide-box:hover #guide-popup {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 작은 화면에서는 가이드가 너무 커지지 않게 */
+@media (max-width: 420px) {
+    #guide-popup { width: 260px; }
+}
